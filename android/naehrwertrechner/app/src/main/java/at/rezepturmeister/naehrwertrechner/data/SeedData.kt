@@ -180,6 +180,41 @@ object SeedData {
         // gerechnet. Nährwertlich ohnehin identisch (NaCl + geschmacklich vernachlässigbares
         // Raucharoma), das vereinfacht die Rohstoffliste.
 
+        // ---- Fermentiertes Gemüse ----
+        Rohstoff(
+            name = "Saure Rüben (weiße Rübe, milchsauer vergoren, 1% Salz)", kategorie = "Fermentiertes Gemüse",
+            energieKj = 87.0, energieKcal = 21.0, fett = 0.5, gesaettigteFettsaeuren = 0.1,
+            kohlenhydrate = 0.9, zucker = 0.7, eiweiss = 1.0, salz = 1.0,
+            // organischeSaeuren rechnerisch als Restgröße ermittelt, NICHT vom Hersteller
+            // ausgewiesen: 9×Fett + 4×KH + 4×Eiweiß = 12,1 kcal, fehlen noch 8,9 kcal auf den
+            // deklarierten Brennwert (21 kcal) -> 8,9 / 3 kcal pro g = 2,97 g, gerundet 2,9 g.
+            // Ballaststoffe dabei als 0 angenommen (nicht ausgewiesen, siehe quelleHinweis) -
+            // ohne diesen Wert würde jede Rezeptur mit diesem Rohstoff den Energiebeitrag der
+            // Milchsäure unterschlagen, exakt der Fehlertyp aus der Kärnten-Fallstudie
+            // (NaehrwertBerechnung.kt).
+            organischeSaeuren = 2.9,
+            quelle = NaehrwertQuelle.WEBRECHERCHE,
+            quelleHinweis = "Analogie-Produkt November 2026 (eigenes Produkt des Nutzers nicht " +
+                "direkt messbar): Seeburger Saure Rüben (efko), Werte aus drei unabhängigen, " +
+                "übereinstimmenden Handelsquellen (efko-Herstellerseite, Transgourmet-Großhandel, " +
+                "Fddb) – 87–88 kJ/21 kcal, Fett <0,5 g (davon gesättigt <0,1 g), Kohlenhydrate 0,9 g " +
+                "(davon Zucker 0,7 g), Eiweiß ~1 g, Salz 1,6 g. Ballaststoffe nirgends ausgewiesen, " +
+                "bewusst NULL belassen (macht diesen Rohstoff als unvollständig markiert, bewusst " +
+                "NICHT als vernachlässigbar – der Wert ist unbekannt, nicht als gering beurteilt). " +
+                "Salz auf 1,0 g angepasst (Nutzer dosiert 1 % statt Seeburgers 1,6 %; bei " +
+                "trockengesalzener Gärung ohne Flüssigkeitszugabe entspricht der Salzgehalt im " +
+                "Endprodukt ungefähr der Dosierung, Endmasse ändert sich kaum). WICHTIGE " +
+                "EINSCHRÄNKUNG: Seeburgers Zutatenliste nennt zusätzlich zugesetzte Milchsäure " +
+                "(Säuerungsmittel) und Ascorbinsäure (Antioxidationsmittel) – im eigenen, " +
+                "additivfreien Produkt des Nutzers (nur Rübe + Salz, Säure ausschließlich aus der " +
+                "Gärung) stammt der komplette organischeSaeuren-Wert aus Fermentation statt teils " +
+                "aus Zusatz. Die 2,9 g sind daher eine Analogie-Näherung für ein VERGLEICHBARES " +
+                "Produkt, keine Messung am additivfreien Eigenprodukt. Eine frühere Schätzung über " +
+                "Kohl/Sauerkraut-Umrechnungsfaktoren (Kohlenhydrate ~4,65 g) lag deutlich zu hoch – " +
+                "Rübe scheint deutlich vollständiger zu vergären als Kohl, daher verworfen. Für eine " +
+                "echte Deklaration: Laboranalyse der tatsächlichen Charge empfohlen."
+        ),
+
         // ---- Kräuter/Gewürze ----
         Rohstoff(
             name = "Rosmarin, getrocknet", kategorie = "Gewürz/Kräuter",

@@ -91,6 +91,16 @@ ein Pflichtfeld `quelle` + `quelleHinweis`:
   angelegt, da die Streuung zwischen den einzelnen Gewürzen zu groß für einen
   seriösen Durchschnitt ist (Fett z. B. 1,2–22,3 g/100 g). Vor jeder echten
   Deklaration durch Herstelleretikett ersetzen.
+- **Saure Rüben** (November 2026, WEBRECHERCHE): kein eigenes Produkt des
+  Nutzers messbar, daher als Analogie über ein reales Vergleichsprodukt
+  angelegt (Seeburger Saure Rüben/efko, 3 konvergente Handelsquellen). Das
+  Vergleichsprodukt enthält zusätzlich zugesetzte Milchsäure/Ascorbinsäure,
+  die im additivfreien Eigenprodukt des Nutzers fehlen – `organischeSaeuren`
+  wurde daher rechnerisch aus dem deklarierten Brennwert als Restgröße
+  rückermittelt (nicht direkt vom Hersteller ausgewiesen), siehe
+  `quelleHinweis` im Code für die genaue Rechnung. `Ballaststoffe` bewusst
+  `NULL` belassen (unbekannt, nicht als vernachlässigbar beurteilt) – dieser
+  Rohstoff wird daher korrekt als unvollständig markiert.
 
 **Wichtige Korrektur September 2026 – Flüssigkeiten pro 100 ml vs. pro 100 g:**
 Die App rechnet intern durchgehend mit "Nährwert pro 100 g" (siehe
